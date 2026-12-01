@@ -10,7 +10,7 @@ export const memories = [
       "Dari sebuah pertemuan kecil, hatiku memilih kamu \u2014 dan tak pernah sekali pun menyesalinya.",
   },
   {
-    src: "/photos/memory-2.jpg",
+    src: "/photos/memory-2.mp4",
     title: "Petualangan Berdua",
     date: "Ke mana pun bersamamu",
     caption:

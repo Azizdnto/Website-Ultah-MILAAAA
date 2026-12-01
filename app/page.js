@@ -69,10 +69,10 @@ export default function Home() {
 
         <motion.div whileHover={btnHover} whileTap={btnTap} className="mt-10">
           <Link
-            href="/memories"
+            href="/surat"
             className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-rose to-grape px-9 py-4 text-lg font-semibold text-white shadow-lg shadow-rose/40 transition"
           >
-            Lihat Memories 💖
+            Surat Untuk Kamu dari Aku 💌
           </Link>
         </motion.div>
       </motion.div>
