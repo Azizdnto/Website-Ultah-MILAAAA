@@ -7,35 +7,35 @@ export const memories = [
     title: "Awal Kita",
     date: "Tempat semuanya dimulai",
     caption:
-      "Dari sebuah pertemuan kecil, hatiku memilih kamu \u2014 dan tak pernah sekali pun menyesalinya.",
+      "foto dimana kita pertemuan kedua kita tetapi masi awal mulai kita membangun hubungan ,masi ga nyangka aku meboncengi perempuan cantik aku dari tambun ini aku bawa ke jalan jalan.",
   },
   {
     src: "/photos/memory-2.mp4",
     title: "Petualangan Berdua",
     date: "Ke mana pun bersamamu",
     caption:
-      "Bersamamu, perjalanan sejauh apa pun selalu terasa seperti pulang ke rumah.",
+      "lalu di sini kitaa bepetualang mencoba foto foto booth , di mana angle foto kamu yaitu sebelah kanan .",
   },
   {
     src: "/photos/memory-3.jpg",
     title: "Tawa yang Sama",
     date: "Momen paling hangat",
     caption:
-      "Senyummu adalah alasan paling sederhana kenapa aku jatuh cinta lagi setiap hari.",
+      "dengan kamuu aku bisa berbahagia kapan pun ituu melepas  ketawa bareng.",
   },
   {
     src: "/photos/memory-4.jpg",
     title: "Hari-Hari Spesial",
     date: "Penuh kejutan kecil",
     caption:
-      "Setiap detik bersamamu adalah hadiah yang tak pernah ingin kulepaskan.",
+      "foto dimana hari spesial pertama kita mengenal hati satu sama lainn hehehe aku post foto ini juga ketawa ketawa sendiri.",
   },
   {
     src: "/photos/memory-5.jpg",
     title: "Selalu Ada",
     date: "Dalam suka dan duka",
     caption:
-      "Aku sangat beruntung bisa bersama kamu \u2014 terima kasih untuk segalanya, sayang.",
+      "aku waktu wisuda kamu dateng. nanti kamu tahun besok aku bakal temani kamu juga, Aku sangat beruntung bisa bersama kamu \u2014 terima kasih untuk segalanya, sayang.",
   },
   {
     src: "/photos/memory-6.jpg",

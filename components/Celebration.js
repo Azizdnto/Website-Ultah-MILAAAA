@@ -413,108 +413,108 @@ export default function Celebration() {
 
             <div className="relative z-10 my-auto flex w-full flex-col items-center">
 
-            <motion.div initial={cakeInit} animate={cakeAnim} transition={cakeTrans} className="text-8xl">
-              {countingDown ? hype?.emoji || "🎉" : locked ? "🎁" : "🥳"}
-            </motion.div>
+              <motion.div initial={cakeInit} animate={cakeAnim} transition={cakeTrans} className="text-8xl">
+                {countingDown ? hype?.emoji || "🎉" : locked ? "🎁" : "🥳"}
+              </motion.div>
 
-            {countingDown ? (
-              <>
-                <p className="mt-6 font-display text-3xl text-white sm:text-4xl">
-                  {hype?.text}
-                </p>
-
-                <div className="relative mt-8 flex h-40 w-40 items-center justify-center">
-                  <AnimatePresence mode="popLayout">
-                    <motion.span
-                      key={"ring-" + introCount}
-                      initial={pulseRingInit}
-                      animate={pulseRingAnim}
-                      transition={pulseRingTrans}
-                      className="absolute inset-0 rounded-full border-4 border-white/60"
-                    />
-                  </AnimatePresence>
-
-                  <AnimatePresence mode="wait">
-                    <motion.div
-                      key={introCount}
-                      initial={countNumInit}
-                      animate={countNumAnim}
-                      exit={countNumExit}
-                      transition={countNumTrans}
-                      className="flex h-36 w-36 items-center justify-center rounded-full bg-white/20 shadow-2xl ring-4 ring-white/50 backdrop-blur"
-                    >
-                      <span className="font-display text-7xl font-bold text-white drop-shadow-lg sm:text-8xl">
-                        {introCount}
-                      </span>
-                    </motion.div>
-                  </AnimatePresence>
-                </div>
-
-                <p className="mt-8 text-sm uppercase tracking-widest text-white/85">
-                  ✨ Kejutan spesialmu dimulai dalam ✨
-                </p>
-              </>
-            ) : (
-              <>
-                <motion.p
-                  initial={hintInit}
-                  animate={hintAnim}
-                  transition={hintTrans}
-                  className="mt-8 font-display text-4xl text-white sm:text-5xl"
-                >
-                  <SpreadText text={locked ? "Ada kejutan untukmu..." : "Selamat Hari Spesialmu! 🎉"} />
-                </motion.p>
-
-                {locked && (
-                  <motion.div
-                    initial={countdownInit}
-                    animate={countdownAnim}
-                    transition={countdownTrans}
-                    className="mt-8 flex gap-3 sm:gap-4"
-                  >
-                    {countdownParts.map((p) => (
-                      <div
-                        key={p.label}
-                        className="flex min-w-[64px] flex-col items-center rounded-2xl bg-white/15 px-3 py-3 backdrop-blur"
-                      >
-                        <span className="text-3xl font-bold text-white sm:text-4xl">{p.value}</span>
-                        <span className="mt-1 text-xs uppercase tracking-widest text-white/80">{p.label}</span>
-                      </div>
-                    ))}
-                  </motion.div>
-                )}
-
-                {locked ? (
-                  <p className="mt-8 rounded-full bg-white/20 px-8 py-4 text-base font-semibold text-white">
-                    🔒 Terbuka pada {unlockDateText}
+              {countingDown ? (
+                <>
+                  <p className="mt-6 font-display text-3xl text-white sm:text-4xl">
+                    {hype?.text}
                   </p>
-                ) : (
-                  <motion.button
+
+                  <div className="relative mt-8 flex h-40 w-40 items-center justify-center">
+                    <AnimatePresence mode="popLayout">
+                      <motion.span
+                        key={"ring-" + introCount}
+                        initial={pulseRingInit}
+                        animate={pulseRingAnim}
+                        transition={pulseRingTrans}
+                        className="absolute inset-0 rounded-full border-4 border-white/60"
+                      />
+                    </AnimatePresence>
+
+                    <AnimatePresence mode="wait">
+                      <motion.div
+                        key={introCount}
+                        initial={countNumInit}
+                        animate={countNumAnim}
+                        exit={countNumExit}
+                        transition={countNumTrans}
+                        className="flex h-36 w-36 items-center justify-center rounded-full bg-white/20 shadow-2xl ring-4 ring-white/50 backdrop-blur"
+                      >
+                        <span className="font-display text-7xl font-bold text-white drop-shadow-lg sm:text-8xl">
+                          {introCount}
+                        </span>
+                      </motion.div>
+                    </AnimatePresence>
+                  </div>
+
+                  <p className="mt-8 text-sm uppercase tracking-widest text-white/85">
+                    ✨ Kejutan spesialmu dimulai dalam ✨
+                  </p>
+                </>
+              ) : (
+                <>
+                  <motion.p
                     initial={hintInit}
                     animate={hintAnim}
-                    transition={btnTrans}
-                    whileHover={btnHover}
-                    whileTap={btnTap}
-                    onClick={handleOpen}
-                    className="mt-8 rounded-full bg-white px-10 py-4 text-lg font-semibold text-rose shadow-2xl ring-4 ring-white/40"
+                    transition={hintTrans}
+                    className="mt-8 font-display text-4xl text-white sm:text-5xl"
                   >
-                    Buka Kejutan 🎉
-                  </motion.button>
-                )}
+                    <SpreadText text={locked ? "Ada kejutan untukmu..." : "Selamat Hari Spesialmu! 🎉"} />
+                  </motion.p>
 
-                <p className="mt-6 text-sm text-white/80">
-                  <SpreadText
-                    text={
-                      locked
-                        ? "Sabar ya, kejutannya menunggu hari spesialmu 💝"
-                        : "Ketuk untuk memulai perayaan & musik 🎶"
-                    }
-                  />
-                </p>
+                  {locked && (
+                    <motion.div
+                      initial={countdownInit}
+                      animate={countdownAnim}
+                      transition={countdownTrans}
+                      className="mt-8 flex gap-3 sm:gap-4"
+                    >
+                      {countdownParts.map((p) => (
+                        <div
+                          key={p.label}
+                          className="flex min-w-[64px] flex-col items-center rounded-2xl bg-white/15 px-3 py-3 backdrop-blur"
+                        >
+                          <span className="text-3xl font-bold text-white sm:text-4xl">{p.value}</span>
+                          <span className="mt-1 text-xs uppercase tracking-widest text-white/80">{p.label}</span>
+                        </div>
+                      ))}
+                    </motion.div>
+                  )}
 
-                {locked && <TeacherGame />}
-              </>
-            )}
+                  {locked ? (
+                    <p className="mt-8 rounded-full bg-white/20 px-8 py-4 text-base font-semibold text-white">
+                      🔒 Terbuka pada {unlockDateText}
+                    </p>
+                  ) : (
+                    <motion.button
+                      initial={hintInit}
+                      animate={hintAnim}
+                      transition={btnTrans}
+                      whileHover={btnHover}
+                      whileTap={btnTap}
+                      onClick={handleOpen}
+                      className="mt-8 rounded-full bg-white px-10 py-4 text-lg font-semibold text-rose shadow-2xl ring-4 ring-white/40"
+                    >
+                      Buka Kejutan 🎉
+                    </motion.button>
+                  )}
+
+                  <p className="mt-6 text-sm text-white/80">
+                    <SpreadText
+                      text={
+                        locked
+                          ? "Sabar ya, kejutannya menunggu hari spesialmu 💝"
+                          : "Ketuk untuk memulai perayaan & musik 🎶"
+                      }
+                    />
+                  </p>
+
+                  {locked && <TeacherGame />}
+                </>
+              )}
             </div>
           </motion.div>
         )}
