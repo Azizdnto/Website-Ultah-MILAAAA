@@ -465,12 +465,6 @@ export default function Celebration() {
                 </p>
               </>
             )}
-
-            {!playing && (
-              <p className="mt-4 rounded-full bg-white/15 px-4 py-1.5 text-xs text-white/90 backdrop-blur">
-                Ketuk di mana saja untuk menyalakan musik 🎶
-              </p>
-            )}
           </motion.div>
         )}
       </AnimatePresence>
