@@ -139,43 +139,37 @@ const pulseRingInit = { scale: 0.85, opacity: 0.8 };
 const pulseRingAnim = { scale: 1.75, opacity: 0 };
 const pulseRingTrans = { duration: 0.9, ease: "easeOut" };
 
-// Efek "tanah ditekan": cekungan/riak yang membesar lalu memudar.
-const rippleInit = { scale: 0.3, opacity: 0.7 };
-const rippleAnim = { scale: 1.5, opacity: 0 };
-const rippleTrans = { duration: 0.6, ease: "easeOut" };
+// Efek love-love melayang yang mengikuti jari (HP) maupun kursor (desktop).
+const HEARTS = ["💖", "💕", "💗", "💓", "❤️"];
 
-function dentStyle(x, y) {
+function heartStyle(h) {
   return {
     position: "fixed",
-    left: x,
-    top: y,
-    width: 130,
-    height: 130,
-    marginLeft: -65,
-    marginTop: -65,
-    borderRadius: "9999px",
+    left: h.x,
+    top: h.y,
+    fontSize: h.size,
+    lineHeight: 1,
+    marginLeft: -h.size / 2,
+    marginTop: -h.size / 2,
     pointerEvents: "none",
-    zIndex: -1,
-    background:
-      "radial-gradient(circle, rgba(0,0,0,0.30) 0%, rgba(0,0,0,0.14) 36%, rgba(255,255,255,0.18) 60%, rgba(255,255,255,0) 72%)",
+    zIndex: 0,
+    filter: "drop-shadow(0 2px 6px rgba(255,255,255,0.35))",
   };
 }
 
-// Cekungan lembut yang mengikuti jari/kursor selama berada di layar.
-function followStyle(x, y) {
+function followHeartStyle(x, y) {
   return {
     position: "fixed",
     left: x,
     top: y,
-    width: 120,
-    height: 120,
-    marginLeft: -60,
-    marginTop: -60,
-    borderRadius: "9999px",
+    fontSize: 40,
+    lineHeight: 1,
+    marginLeft: -20,
+    marginTop: -20,
     pointerEvents: "none",
-    zIndex: -1,
-    background:
-      "radial-gradient(circle, rgba(0,0,0,0.22) 0%, rgba(0,0,0,0.10) 40%, rgba(255,255,255,0.14) 62%, rgba(255,255,255,0) 74%)",
+    zIndex: 0,
+    opacity: 0.9,
+    filter: "drop-shadow(0 3px 10px rgba(255,255,255,0.5))",
   };
 }
 
@@ -188,42 +182,83 @@ export default function Celebration() {
   const cancelUnlockRef = useRef(null);
   const [now, setNow] = useState(null);
   const [introCount, setIntroCount] = useState(5);
-  const [ripples, setRipples] = useState([]);
+  const [hearts, setHearts] = useState([]);
   const [cursor, setCursor] = useState({ x: 0, y: 0, active: false });
-  const rippleIdRef = useRef(0);
+  const heartIdRef = useRef(0);
   const lastTrailRef = useRef({ x: -999, y: -999 });
 
-  const spawnRipple = useCallback((x, y) => {
-    const id = rippleIdRef.current;
-    rippleIdRef.current += 1;
-    setRipples((prev) => [...prev, { id, x, y }]);
+  const spawnHearts = useCallback((x, y, count = 1) => {
+    const batch = [];
+    for (let i = 0; i < count; i += 1) {
+      const id = heartIdRef.current;
+      heartIdRef.current += 1;
+      batch.push({
+        id,
+        x: x + (count > 1 ? (-18 + Math.random() * 36) : (-6 + Math.random() * 12)),
+        y: y + (count > 1 ? (-14 + Math.random() * 28) : (-6 + Math.random() * 12)),
+        dx: -36 + Math.random() * 72,
+        dy: -(55 + Math.random() * 55),
+        rot: -24 + Math.random() * 48,
+        size: count > 1 ? 36 + Math.random() * 18 : 28 + Math.random() * 16,
+        emoji: HEARTS[Math.floor(Math.random() * HEARTS.length)],
+      });
+    }
+    setHearts((prev) => [...prev.slice(-36), ...batch]);
     setTimeout(() => {
-      setRipples((prev) => prev.filter((r) => r.id !== id));
-    }, 650);
+      const ids = new Set(batch.map((b) => b.id));
+      setHearts((prev) => prev.filter((h) => !ids.has(h.id)));
+    }, 900);
   }, []);
 
-  const handlePress = useCallback(
-    (e) => {
-      spawnRipple(e.clientX, e.clientY);
-    },
-    [spawnRipple],
-  );
-
-  const handleMove = useCallback(
-    (e) => {
-      const x = e.clientX;
-      const y = e.clientY;
+  const moveAt = useCallback(
+    (x, y) => {
       setCursor({ x, y, active: true });
       const last = lastTrailRef.current;
       const dx = x - last.x;
       const dy = y - last.y;
-      if (dx * dx + dy * dy > 900) {
+      if (dx * dx + dy * dy > 700) {
         last.x = x;
         last.y = y;
-        spawnRipple(x, y);
+        spawnHearts(x, y, 1);
       }
     },
-    [spawnRipple],
+    [spawnHearts],
+  );
+
+  const handlePress = useCallback(
+    (e) => {
+      if (e.pointerType === "touch") return;
+      spawnHearts(e.clientX, e.clientY, 3);
+    },
+    [spawnHearts],
+  );
+
+  const handleMove = useCallback(
+    (e) => {
+      if (e.pointerType === "touch") return;
+      moveAt(e.clientX, e.clientY);
+    },
+    [moveAt],
+  );
+
+  const handleTouchStart = useCallback(
+    (e) => {
+      const t = e.touches?.[0];
+      if (!t) return;
+      setCursor({ x: t.clientX, y: t.clientY, active: true });
+      lastTrailRef.current = { x: t.clientX, y: t.clientY };
+      spawnHearts(t.clientX, t.clientY, 3);
+    },
+    [spawnHearts],
+  );
+
+  const handleTouchMove = useCallback(
+    (e) => {
+      const t = e.touches?.[0];
+      if (!t) return;
+      moveAt(t.clientX, t.clientY);
+    },
+    [moveAt],
   );
 
   const handleLeave = useCallback(() => {
@@ -352,20 +387,31 @@ export default function Celebration() {
             onPointerDown={handlePress}
             onPointerMove={handleMove}
             onPointerLeave={handleLeave}
+            onTouchStart={handleTouchStart}
+            onTouchMove={handleTouchMove}
+            onTouchEnd={handleLeave}
             className="fixed inset-0 z-[60] flex flex-col items-center overflow-y-auto bg-gradient-to-br from-rose via-pink-500 to-grape px-6 py-10 text-center"
           >
-            <div className="my-auto flex w-full flex-col items-center">
-            {cursor.active && <span style={followStyle(cursor.x, cursor.y)} />}
+            {cursor.active && (
+              <span style={followHeartStyle(cursor.x, cursor.y)} aria-hidden="true">
+                💖
+              </span>
+            )}
 
-            {ripples.map((r) => (
+            {hearts.map((h) => (
               <motion.span
-                key={r.id}
-                initial={rippleInit}
-                animate={rippleAnim}
-                transition={rippleTrans}
-                style={dentStyle(r.x, r.y)}
-              />
+                key={h.id}
+                initial={{ opacity: 0.95, scale: 0.6, x: 0, y: 0, rotate: 0 }}
+                animate={{ opacity: 0, scale: 1.55, x: h.dx, y: h.dy, rotate: h.rot }}
+                transition={{ duration: 0.85, ease: "easeOut" }}
+                style={heartStyle(h)}
+                aria-hidden="true"
+              >
+                {h.emoji}
+              </motion.span>
             ))}
+
+            <div className="relative z-10 my-auto flex w-full flex-col items-center">
 
             <motion.div initial={cakeInit} animate={cakeAnim} transition={cakeTrans} className="text-8xl">
               {countingDown ? hype?.emoji || "🎉" : locked ? "🎁" : "🥳"}
