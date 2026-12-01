@@ -64,7 +64,7 @@ export default function Home() {
         />
 
         <p className="mt-6 max-w-md text-base leading-relaxed text-slate-600 sm:text-lg">
-          <SpreadText text="Hari ini spesial karena kamu lahir ke dunia. Aku menyiapkan sebuah kejutan kecil berisi kenangan-kenangan indah kita. 💝" />
+          <SpreadText text="Haloo sayangg ku pacarku mila siti fitri kamilah selamat ulang tahun yakkk!! yang ke 22 yu lanjut tekan tombol di bawah ini. 💝" />
         </p>
 
         <motion.div whileHover={btnHover} whileTap={btnTap} className="mt-10">
