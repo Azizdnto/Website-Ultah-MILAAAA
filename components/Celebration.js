@@ -3,6 +3,7 @@
 import { useState, useRef, useCallback, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import SpreadText from "@/components/SpreadText";
+import TeacherGame from "@/components/TeacherGame";
 import { TARGET } from "@/data/birthday";
 import { setAudioVolume } from "@/lib/audioBoost";
 import { attachAutoplayWithUnlock } from "@/lib/useBackgroundMusic";
@@ -351,8 +352,9 @@ export default function Celebration() {
             onPointerDown={handlePress}
             onPointerMove={handleMove}
             onPointerLeave={handleLeave}
-            className="fixed inset-0 z-[60] flex flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-rose via-pink-500 to-grape px-6 text-center"
+            className="fixed inset-0 z-[60] flex flex-col items-center overflow-y-auto bg-gradient-to-br from-rose via-pink-500 to-grape px-6 py-10 text-center"
           >
+            <div className="my-auto flex w-full flex-col items-center">
             {cursor.active && <span style={followStyle(cursor.x, cursor.y)} />}
 
             {ripples.map((r) => (
@@ -463,8 +465,11 @@ export default function Celebration() {
                     }
                   />
                 </p>
+
+                {locked && <TeacherGame />}
               </>
             )}
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
